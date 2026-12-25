@@ -23,3 +23,11 @@ if(FLEX_FOUND AND NOT TARGET FLEX::fl)
 endif()
 
 add_executable(flex2bison main.c)
+
+function(simple_flex_target)
+    flex_target(${ARGV0} ${ARGV0}.l ${CMAKE_CURRENT_BINARY_DIR}/${ARGV0}.yy.c)
+    add_executable(${ARGV0} ${FLEX_${ARGV0}_OUTPUTS})
+    target_link_libraries(${ARGV0} FLEX::fl)
+endfunction()
+
+simple_flex_target(fb1-1)
