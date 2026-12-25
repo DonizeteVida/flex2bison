@@ -6,3 +6,5 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 add_executable(flex2bison main.c)
 
+find_package(FLEX REQUIRED)
+find_package(BISON REQUIRED)
