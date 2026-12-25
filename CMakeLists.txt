@@ -12,4 +12,14 @@ endif()
 find_package(FLEX REQUIRED)
 find_package(BISON REQUIRED)
 
+if(FLEX_FOUND AND NOT TARGET FLEX::fl)
+    add_library(FLEX::fl INTERFACE IMPORTED)
+    set_target_properties(
+        FLEX::fl
+        PROPERTIES
+            INTERFACE_INCLUDE_DIRECTORIES "${FLEX_INCLUDE_DIRS}"
+            INTERFACE_LINK_LIBRARIES "${FLEX_LIBRARIES}"
+    )
+endif()
+
 add_executable(flex2bison main.c)
