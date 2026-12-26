@@ -31,3 +31,4 @@ function(simple_flex_target)
 endfunction()
 
 simple_flex_target(fb1-1)
+simple_flex_target(fb1-2)
