@@ -30,7 +30,39 @@ function(simple_flex_target)
     target_link_libraries(${ARGV0} FLEX::fl)
 endfunction()
 
+function(flex_and_bison_target)
+    flex_target(
+        ${ARGV0}.lexer
+        ${ARGV0}.l
+        ${CMAKE_CURRENT_BINARY_DIR}/${ARGV0}.ll.c
+        DEFINES_FILE
+        ${CMAKE_CURRENT_BINARY_DIR}/${ARGV0}.ll.h
+    )
+    bison_target(
+        ${ARGV0}.parser
+        ${ARGV0}.y
+        ${CMAKE_CURRENT_BINARY_DIR}/${ARGV0}.yy.c
+        DEFINES_FILE
+        ${CMAKE_CURRENT_BINARY_DIR}/${ARGV0}.yy.h
+    )
+    add_flex_bison_dependency(
+        ${ARGV0}.lexer
+        ${ARGV0}.parser
+    )
+    add_executable(
+        ${ARGV0}
+        ${FLEX_${ARGV0}.lexer_OUTPUTS}
+        ${BISON_${ARGV0}.parser_OUTPUTS}
+    )
+    target_link_libraries(
+        ${ARGV0}
+        FLEX::fl
+    )
+endfunction()
+
 simple_flex_target(fb1-1)
 simple_flex_target(fb1-2)
 simple_flex_target(fb1-3)
 simple_flex_target(fb1-4)
+
+flex_and_bison_target(fb1-5)
