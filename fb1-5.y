@@ -6,22 +6,24 @@
 
 %token NUMBER
 %token ADD SUB MUL DIV ABS
+%token OP CP
 %token EOL
 
 %%
 calculator: %empty
-    | calculator exp EOL { printf("= %d\n", $2); }
+    | calculator addsub EOL { printf("= %d\n", $2); }
     ;
-exp: factor
-    | exp ADD factor { $$ = $1 + $3; }
-    | exp SUB factor { $$ = $1 - $3; }
+addsub: muldiv
+    | addsub ADD muldiv { $$ = $1 + $3; }
+    | addsub SUB muldiv { $$ = $1 - $3; }
     ;
-factor: term
-    | factor MUL term { $$ = $1 * $3; }
-    | factor DIV term { $$ = $1 / $3; }
+muldiv: number
+    | muldiv MUL number { $$ = $1 * $3; }
+    | muldiv DIV number { $$ = $1 / $3; }
     ;
-term: NUMBER
-    | ABS term { $$ = $2 >= 0 ? $2 : -$2; }
+number: NUMBER
+    | ABS number { $$ = $2 >= 0 ? $2 : -$2; }
+    | OP addsub CP { $$ = $2; }
     ;
 %%
 
